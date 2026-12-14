@@ -13,6 +13,9 @@
 > - Flechas curvas y en ángulo recto revisadas en la web con Chrome: se dibujan bien y siguen a la forma al moverla.
 > - El nombre OpenGravity se queda (decisión del usuario): cambiar el identificador de Android obligaría a
 >   desinstalar y perder los diagramas del teléfono.
+> - El usuario probó las flechas en el celular: funcionan bien.
+> - **Botones Guardar y Cancelar en el panel** (pedido del usuario): publicado en `main` (v21) y en el APK
+>   `OpenGravity 14-12-2026 15.35.apk` (Drive). **Falta que el usuario lo pruebe en el celular.**
 
 ## 1. Dónde está todo
 
@@ -43,7 +46,13 @@
   día; revisado en la web con Chrome el 14/12/2026; falta probarlo en el celular, sobre todo si se puede tocar
   una flecha fina con el dedo): panel de la flecha → "Trazo": Recta, Curva o En ángulo recto (como en los organigramas). Las flechas de
   antes siguen rectas. La IA también lo elige (ángulo recto para organigramas, curva para ciclos).
-  Prueba: `pruebas/prueba_flechas.py`.
+  Prueba: `pruebas/prueba_flechas.py`. **Probado en el celular el 14/12/2026: funciona.**
+- **Guardar y Cancelar en el panel** (14/12/2026, publicado en `main` como v21 y en el APK del 14/12 15:35; falta probarlo
+  en el celular): todos los paneles (forma, texto, grupo, flecha, varias y fondo) tienen al pie, siempre a la vista,
+  **Cancelar** y **Guardar**. Los cambios se siguen viendo en vivo. Cancelar vuelve el diagrama a como estaba al abrir
+  el panel (también lo movido con el panel abierto), avisa "Cambios descartados" y se puede deshacer. Guardar y la ×
+  (o tocar fuera) conservan los cambios; si el usuario prefiere que la × cancele, es un cambio chico.
+  Prueba: `pruebas/prueba_panel.py`.
 - **Versión a la vista** (25/11/2026, publicada en `main` como v20; probada en el celular con el APK del 25/11 22:40. Si la instalación
   desde Drive se queda en "instalando": descargar el APK y abrirlo desde Mis archivos → Descargas):
   al pie del menú dice "Versión: APK del 25/11/2026 15:30" (fecha y hora del armado) o "Versión web 20" (el número de
@@ -175,6 +184,7 @@
 - `prueba_ia_reintento.py`: saturación, demora, límite por minuto, cuota del día y modelo sugerido.
 - `prueba_alinear.py`: guías magnéticas y selección múltiple.
 - `prueba_color_contraste.py`: color de varias (escritorio y celular) y contraste en fondo claro.
+- `prueba_panel.py`: botones Guardar y Cancelar del panel (escritorio y celular).
 - `comun.py`: funciones compartidas. Las capturas van a `pruebas/capturas/` (ignorada por git).
 
 ### 3.5 Proteger las claves de IA
@@ -237,7 +247,7 @@
   en su PC, en la misma rama. Las sesiones en la nube suben también a la rama de trabajo sin preguntar.
 - **Pedir autorización cada vez** antes de copiar a `main`.
   El usuario suele responder "Sí, copialo a main".
-- En cada cambio a los archivos de la app, **subir la versión de `CACHE` en `sw.js`** (hoy `diagramas-v20`).
+- En cada cambio a los archivos de la app, **subir la versión de `CACHE` en `sw.js`** (hoy `diagramas-v21`).
   Si no, el celular sigue mostrando la versión vieja.
 - Después de publicar, recordarle: "cierra la app y ábrela dos veces".
 - Probar en escritorio (1400×860) y celular (360×740) antes de proponer publicar.
