@@ -2,7 +2,17 @@
 
 > Leer este archivo al empezar un chat nuevo. Junto con `CLAUDE.md` (decisiones, estructura del
 > código y formato de los diagramas) alcanza para seguir sin la conversación anterior.
-> Última actualización: 25 de noviembre de 2026 (rotación de claves de IA).
+> Última actualización: 14 de diciembre de 2026 (APK sin escribir la contraseña; Chrome conectado).
+>
+> **Sesión del 14/12/2026:**
+> - La contraseña de firma quedó guardada cifrada en la PC (ver 3.2, punto 2). Primer armado solo, hecho por
+>   Claude: `OpenGravity 14-12-2026 14.53.apk` en `G:\Mi unidad\OpenGravity` y en `..\APK`, firmado con la llave
+>   propia (comprobado). Tiene lo mismo que el del 25/11; el usuario todavía no lo instaló.
+> - Claude Code ya maneja Chrome en la PC (`/chrome` en la sesión de VS Code). Sirve para revisar la versión web;
+>   para no tocar los diagramas del usuario, se prueba con un servidor local (otra dirección, otros datos).
+> - Flechas curvas y en ángulo recto revisadas en la web con Chrome: se dibujan bien y siguen a la forma al moverla.
+> - El nombre OpenGravity se queda (decisión del usuario): cambiar el identificador de Android obligaría a
+>   desinstalar y perder los diagramas del teléfono.
 
 ## 1. Dónde está todo
 
@@ -30,7 +40,8 @@
   (textos, grupos, flechas, formas sin relleno) se **oscurecen al dibujarlos** hasta contraste 3:1 (`visible()` en
   `app.js`). El color guardado no cambia: en fondo oscuro se ve el original. Los títulos sobre relleno no se tocan.
 - **Flechas curvas o en ángulo recto** (25/11/2026, publicado en `main`, `diagramas-v19`; en el APK armado ese
-  día; falta probarlo en el celular): panel de la flecha → "Trazo": Recta, Curva o En ángulo recto (como en los organigramas). Las flechas de
+  día; revisado en la web con Chrome el 14/12/2026; falta probarlo en el celular, sobre todo si se puede tocar
+  una flecha fina con el dedo): panel de la flecha → "Trazo": Recta, Curva o En ángulo recto (como en los organigramas). Las flechas de
   antes siguen rectas. La IA también lo elige (ángulo recto para organigramas, curva para ciclos).
   Prueba: `pruebas/prueba_flechas.py`.
 - **Versión a la vista** (25/11/2026, publicada en `main` como v20; probada en el celular con el APK del 25/11 22:40. Si la instalación
