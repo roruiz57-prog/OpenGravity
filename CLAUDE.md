@@ -35,7 +35,8 @@ usarse en **Android y Windows** desde una sola base de código.
   - **Nube:** la notebook está apagada o lejos (sirve desde el celular); cambios de código, pruebas automáticas,
     publicar en `main`, actualizar RETOMAR; tareas largas que avanzan solas. No llega a `D:`, `G:` ni al APK.
   - **VS Code en la PC** (directo o desde el celular con `/remote-control`): armar el APK (el de prueba, solo; el
-    definitivo pide la contraseña al usuario, en la PC o por Escritorio remoto de Chrome); archivos de `D:` o Drive;
+    definitivo también, desde el 14/12/2026, si la contraseña está guardada cifrada en
+    `D:\VibeCoding\Llaves\OpenGravity\clave-firma.dpapi`; si no, la pide al usuario); archivos de `D:` o Drive;
     ver la app en su navegador o probar cosas de Windows. Necesita la notebook prendida, sin suspender y con internet.
   - Flujo típico: cambio en la nube (se sube solo) → en la PC, doble clic en `Armar APK` (trae lo último y arma).
   - Tres reglas: un solo lado a la vez; al empezar, traer lo último; al terminar en la PC, subir.

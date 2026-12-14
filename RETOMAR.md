@@ -87,7 +87,12 @@
 1. **HECHO (19/11/2026):** el usuario instaló `OpenGravity.apk` en el celular (Samsung A22) y lo usa.
 2. Para cada actualización: el usuario hace doble clic en `D:\VibeCoding\Diagramas multiplataforma\Armar APK.cmd`
    y escribe la contraseña; el script copia solo el APK a `G:\Mi unidad\OpenGravity` (desde el 19/11/2026).
-   Decisión del usuario: NO guardar la contraseña (ni cifrada con Windows ni en archivo como Tareas y Finanzas).
+   **Cambio de decisión (14/12/2026): la contraseña se guarda cifrada en la PC, como en Tareas y Notas.** El
+   usuario la carga una vez con doble clic en `D:\VibeCoding\Diagramas multiplataforma\Guardar clave de firma.cmd`
+   (`scripts/guardar-clave-firma.ps1`: la comprueba contra la llave y la guarda con DPAPI en
+   `D:\VibeCoding\Llaves\OpenGravity\clave-firma.dpapi`). Con ese archivo, `armar-apk.ps1` no pregunta y Claude
+   puede armar y subir el APK a Drive solo. Riesgo aceptado: cualquier programa o IA con su usuario en esta PC
+   puede firmar. Para volver a pedirla en cada armado, borrar el `.dpapi`.
 3. **Guardar y exportar en el APK (19/11/2026):** antes no guardaba nada (Android ignora las descargas del
    navegador dentro de una app; el usuario lo comprobó). Ahora usa los componentes oficiales Filesystem y Share
    de Capacitor: guarda en **Documentos/OpenGravity** del celular y el botón Compartir funciona. Si Android no

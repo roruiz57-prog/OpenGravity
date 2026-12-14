@@ -107,9 +107,25 @@ function Pedir-Clave {
     } catch { }
     return $valor
 }
-Write-Host 'Escribi o pega la contrasena en el cuadro que se abrio.' -ForegroundColor Cyan
-$clave = Pedir-Clave
-if (-not $clave) { Parar 'Cancelado: no se escribio la contrasena.' }
+# Si se guardo cifrada con scripts\guardar-clave-firma.ps1 (14/12/2026), se usa esa y no se pregunta.
+# Se comprueba contra la llave antes de armar, para no enterarse de un error 7 minutos despues.
+$guardada = 'D:\VibeCoding\Llaves\OpenGravity\clave-firma.dpapi'
+if (Test-Path $guardada) {
+    $segura = Get-Content $guardada | ConvertTo-SecureString
+    $clave = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($segura))
+    $env:CLAVE_A_PROBAR = $clave
+    $ErrorActionPreference = 'Continue'
+    & (Join-Path $env:JAVA_HOME 'bin\keytool.exe') -certreq -alias opengravity -keystore $llave -storepass:env CLAVE_A_PROBAR -keypass:env CLAVE_A_PROBAR 2>&1 | Out-Null
+    $correcta = $LASTEXITCODE -eq 0
+    $ErrorActionPreference = 'Stop'
+    Remove-Item Env:CLAVE_A_PROBAR -ErrorAction SilentlyContinue
+    if (-not $correcta) { Parar 'La contrasena guardada ya no sirve. Volve a guardarla con "Guardar clave de firma.cmd".' }
+    Write-Host 'Uso la contrasena guardada en esta PC.' -ForegroundColor Green
+} else {
+    Write-Host 'Escribi o pega la contrasena en el cuadro que se abrio.' -ForegroundColor Cyan
+    $clave = Pedir-Clave
+    if (-not $clave) { Parar 'Cancelado: no se escribio la contrasena.' }
+}
 
 $ahora = Get-Date
 $env:ANDROID_KEYSTORE_FILE = $llave
