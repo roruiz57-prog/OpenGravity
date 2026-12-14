@@ -16,6 +16,9 @@
 > - El usuario probó las flechas en el celular: funcionan bien.
 > - **Botones Guardar y Cancelar en el panel** (pedido del usuario): publicado en `main` (v21) y en el APK
 >   `OpenGravity 14-12-2026 15.35.apk` (Drive). **Probado en el celular por el usuario: funciona.**
+> - **Plantillas nuevas** (organigrama, flujo, ciclo, mapa mental): publicadas en `main` (v22) y en el APK
+>   `OpenGravity 14-12-2026 16.15.apk` (Drive). **Probadas en el celular por el usuario: funcionan.**
+> - Antes de armar el APK hubo que pedirle al usuario cerrar Chrome, Edge y Excel (quedaban 0,6 GB libres).
 
 ## 1. Dónde está todo
 
@@ -53,6 +56,11 @@
   el panel (también lo movido con el panel abierto), avisa "Cambios descartados" y se puede deshacer. Guardar y la ×
   (o tocar fuera) conservan los cambios; si el usuario prefiere que la × cancele, es un cambio chico.
   Prueba: `pruebas/prueba_panel.py`.
+- **Plantillas** (14/12/2026, publicado en `main` como v22 y en el APK del 14/12 16:15; probado en el celular): además
+  del Arnés, **Organigrama**, **Diagrama de flujo**, **Ciclo** y **Mapa mental** (`js/plantillas.js`), con textos de
+  ejemplo para reemplazar. En el menú, un botón por plantilla bajo "Nuevo desde plantilla" (se generan solos desde
+  `PLANTILLAS`, menos "blanco"); en Mis diagramas, la lista "+ Desde plantilla…". Para sumar otra, alcanza con
+  agregarla en `plantillas.js`. Prueba: `pruebas/prueba_plantillas.py`.
 - **Versión a la vista** (25/11/2026, publicada en `main` como v20; probada en el celular con el APK del 25/11 22:40. Si la instalación
   desde Drive se queda en "instalando": descargar el APK y abrirlo desde Mis archivos → Descargas):
   al pie del menú dice "Versión: APK del 25/11/2026 15:30" (fecha y hora del armado) o "Versión web 20" (el número de
@@ -185,6 +193,7 @@
 - `prueba_alinear.py`: guías magnéticas y selección múltiple.
 - `prueba_color_contraste.py`: color de varias (escritorio y celular) y contraste en fondo claro.
 - `prueba_panel.py`: botones Guardar y Cancelar del panel (escritorio y celular).
+- `prueba_plantillas.py`: crear desde cada plantilla, en el menú (escritorio y celular) y en Mis diagramas.
 - `comun.py`: funciones compartidas. Las capturas van a `pruebas/capturas/` (ignorada por git).
 
 ### 3.5 Proteger las claves de IA
@@ -229,7 +238,6 @@
 
 ## 4. Ideas que el usuario vio y todavía no eligió
 - **Sincronización automática con Google Drive**: el respaldo manual ya existe; la automática exigiría conectar la cuenta.
-- Más plantillas.
 - Botón "Instalar app" dentro del menú.
 
 ## 5. Detalles conocidos (no son errores urgentes)
@@ -247,7 +255,7 @@
   en su PC, en la misma rama. Las sesiones en la nube suben también a la rama de trabajo sin preguntar.
 - **Pedir autorización cada vez** antes de copiar a `main`.
   El usuario suele responder "Sí, copialo a main".
-- En cada cambio a los archivos de la app, **subir la versión de `CACHE` en `sw.js`** (hoy `diagramas-v21`).
+- En cada cambio a los archivos de la app, **subir la versión de `CACHE` en `sw.js`** (hoy `diagramas-v22`).
   Si no, el celular sigue mostrando la versión vieja.
 - Después de publicar, recordarle: "cierra la app y ábrela dos veces".
 - Probar en escritorio (1400×860) y celular (360×740) antes de proponer publicar.
