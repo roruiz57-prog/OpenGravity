@@ -181,6 +181,16 @@ button { font: inherit; color: inherit; }
 }
 
 .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+/* Guardar y Cancelar quedan siempre a la vista al pie del panel, aunque haya que desplazarlo. */
+.botones.guardar-cancelar {
+  position: sticky;
+  bottom: -16px;
+  margin: auto -16px 0;
+  padding: 10px 16px 16px;
+  background: var(--superficie);
+  border-top: 1px solid var(--borde);
+  z-index: 1;
+}
 .btn-sec, .btn-pri, .btn-peligro {
   padding: 9px 10px;
   border-radius: 8px;

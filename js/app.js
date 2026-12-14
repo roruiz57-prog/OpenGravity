@@ -1069,10 +1069,25 @@
     return `background-image:${capas.join(', ')};background-size:${tam}`;
   }
 
+  // Cómo estaba el diagrama al abrir el panel, para que "Cancelar" vuelva ahí.
+  let edicion = null;
+  function cancelarEdicion() {
+    if (edicion && edicion.inicio !== JSON.stringify(doc)) {
+      doc = JSON.parse(edicion.inicio);
+      confirmarCambio();
+      avisar('Cambios descartados');
+    }
+    eligiendoVarias = false;
+    sel = null;
+    tras_historial();
+  }
+
   function dibujarPanel() {
     $('#pista').hidden = !!sel;
-    if (!sel) { panel.hidden = true; panel.innerHTML = ''; requestAnimationFrame(dibujar); return; }
+    if (!sel) { edicion = null; panel.hidden = true; panel.innerHTML = ''; requestAnimationFrame(dibujar); return; }
     panel.hidden = false;
+    const clave = sel.kind === 'node' || sel.kind === 'edge' ? sel.kind + ':' + sel.id : sel.kind;
+    if (!edicion || edicion.clave !== clave) edicion = { clave, inicio: presente };
     let h = '';
     if (sel.kind === 'node') {
       const n = nodo(sel.id);
@@ -1178,6 +1193,10 @@
         <label class="check"><input type="checkbox" id="p-estrellas" ${bg.stars ? 'checked' : ''}> Estrellas</label>
         <div class="campo"><label for="p-nombre">Nombre del diagrama</label><input type="text" id="p-nombre" value="${esc(doc.name)}"></div>`;
     }
+    h += `<div class="botones guardar-cancelar">
+        <button class="btn-sec" id="p-cancelar">Cancelar</button>
+        <button class="btn-pri" id="p-guardar">Guardar</button>
+      </div>`;
     panel.innerHTML = h;
     conectarPanel();
     requestAnimationFrame(dibujar);
@@ -1192,6 +1211,8 @@
     };
 
     on('p-cerrar', 'click', () => { seleccionar(null); dibujar(); });
+    on('p-guardar', 'click', () => { confirmarCambio(); seleccionar(null); dibujar(); });
+    on('p-cancelar', 'click', cancelarEdicion);
     enVivo('p-titulo', (o, el) => { o.title = el.value; });
     enVivo('p-sub', (o, el) => { o.subtitle = el.value; });
     enVivo('p-tam', (o, el) => { o.titleSize = +el.value; $('#p-tam-v').textContent = el.value; });

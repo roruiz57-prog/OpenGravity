@@ -11,7 +11,7 @@ import urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(AQUI)
-PRUEBAS = ['prueba_editor.py', 'prueba_alinear.py', 'prueba_biblioteca.py', 'prueba_ia.py', 'prueba_ia_reintento.py', 'prueba_guardar_como.py', 'prueba_color_contraste.py', 'prueba_flechas.py', 'prueba_version.py']
+PRUEBAS = ['prueba_editor.py', 'prueba_alinear.py', 'prueba_biblioteca.py', 'prueba_ia.py', 'prueba_ia_reintento.py', 'prueba_guardar_como.py', 'prueba_color_contraste.py', 'prueba_flechas.py', 'prueba_version.py', 'prueba_panel.py']
 
 
 def servidor_listo():
