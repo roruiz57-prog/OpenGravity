@@ -15,7 +15,7 @@
 >   desinstalar y perder los diagramas del teléfono.
 > - El usuario probó las flechas en el celular: funcionan bien.
 > - **Botones Guardar y Cancelar en el panel** (pedido del usuario): publicado en `main` (v21) y en el APK
->   `OpenGravity 14-12-2026 15.35.apk` (Drive). **Falta que el usuario lo pruebe en el celular.**
+>   `OpenGravity 14-12-2026 15.35.apk` (Drive). **Probado en el celular por el usuario: funciona.**
 
 ## 1. Dónde está todo
 
@@ -47,8 +47,8 @@
   una flecha fina con el dedo): panel de la flecha → "Trazo": Recta, Curva o En ángulo recto (como en los organigramas). Las flechas de
   antes siguen rectas. La IA también lo elige (ángulo recto para organigramas, curva para ciclos).
   Prueba: `pruebas/prueba_flechas.py`. **Probado en el celular el 14/12/2026: funciona.**
-- **Guardar y Cancelar en el panel** (14/12/2026, publicado en `main` como v21 y en el APK del 14/12 15:35; falta probarlo
-  en el celular): todos los paneles (forma, texto, grupo, flecha, varias y fondo) tienen al pie, siempre a la vista,
+- **Guardar y Cancelar en el panel** (14/12/2026, publicado en `main` como v21 y en el APK del 14/12 15:35; probado en
+  el celular: funciona): todos los paneles (forma, texto, grupo, flecha, varias y fondo) tienen al pie, siempre a la vista,
   **Cancelar** y **Guardar**. Los cambios se siguen viendo en vivo. Cancelar vuelve el diagrama a como estaba al abrir
   el panel (también lo movido con el panel abierto), avisa "Cambios descartados" y se puede deshacer. Guardar y la ×
   (o tocar fuera) conservan los cambios; si el usuario prefiere que la × cancele, es un cambio chico.
