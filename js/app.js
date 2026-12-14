@@ -1617,11 +1617,24 @@
     else if (accion === 'ia') abrirIA();
     else if (accion === 'ia-ajustes') abrirAjustesIA();
     else if (accion === 'nuevo') { crearDiagrama(window.PLANTILLAS.blanco); avisar('Diagrama nuevo creado'); }
-    else if (accion === 'plantilla') { crearDiagrama(window.PLANTILLAS.arnes); avisar('Diagrama nuevo desde la plantilla'); }
+    else if (accion === 'plantilla') { crearDiagrama(window.PLANTILLAS[b.dataset.plantilla]); avisar('Diagrama nuevo desde la plantilla'); }
     else if (accion === 'abrir') $('#archivo').click();
     else if (accion === 'guardar') guardarArchivo();
     else if (accion === 'exportar') abrirExportar();
     else if (accion === 'fondo') { seleccionar({ kind: 'doc' }); dibujar(); }
+  });
+
+  // Plantillas: un botón por cada una en el menú y una lista en Mis diagramas (todas menos "en blanco").
+  const plantillas = Object.entries(window.PLANTILLAS).filter(([k]) => k !== 'blanco');
+  $('#menu-plantillas').innerHTML = plantillas.map(([k, p]) => `<button data-accion="plantilla" data-plantilla="${k}">${esc(p.name)}</button>`).join('');
+  $('#bib-plantilla').innerHTML = '<option value="">+ Desde plantilla…</option>' +
+    plantillas.map(([k, p]) => `<option value="${k}">${esc(p.name)}</option>`).join('');
+  $('#bib-plantilla').addEventListener('change', (ev) => {
+    const elegida = ev.target.value;
+    ev.target.value = '';
+    if (!elegida) return;
+    crearDiagrama(window.PLANTILLAS[elegida]);
+    cerrarBiblioteca();
   });
 
   $('#b-texto').addEventListener('click', () => agregarNodo('text'));
@@ -1969,7 +1982,6 @@
     if (!b) return;
     const d = b.dataset;
     if (d.bib === 'nuevo') { crearDiagrama(window.PLANTILLAS.blanco); cerrarBiblioteca(); }
-    else if (d.bib === 'plantilla') { crearDiagrama(window.PLANTILLAS.arnes); cerrarBiblioteca(); }
     else if (d.bib === 'importar') $('#archivo').click();
     else if (d.bib === 'respaldar') guardarRespaldo();
     else if (d.abrir) { abrirDiagrama(d.abrir); cerrarBiblioteca(); }

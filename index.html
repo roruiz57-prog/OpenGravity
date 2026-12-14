@@ -42,7 +42,8 @@
   <button data-accion="ia-ajustes">Ajustes de IA…</button>
   <hr>
   <button data-accion="nuevo">Nuevo diagrama en blanco</button>
-  <button data-accion="plantilla">Nuevo desde plantilla (Arnés)</button>
+  <p class="menu-titulo">Nuevo desde plantilla</p>
+  <div class="menu-plantillas" id="menu-plantillas"></div>
   <hr>
   <button data-accion="abrir">Abrir archivo…</button>
   <button data-accion="guardar">Guardar archivo (.json)</button>
@@ -63,7 +64,7 @@
     </div>
     <div class="bib-acciones">
       <button type="button" class="btn-pri" data-bib="nuevo">+ Nuevo en blanco</button>
-      <button type="button" class="btn-sec" data-bib="plantilla">+ Desde plantilla (Arnés)</button>
+      <select class="btn-sec" id="bib-plantilla" aria-label="Nuevo desde plantilla"></select>
       <button type="button" class="btn-sec" data-bib="importar">Abrir archivo…</button>
       <button type="button" class="btn-sec" data-bib="respaldar">Respaldar todos…</button>
     </div>
